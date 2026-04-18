@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوجبات - مطعم الوجبات</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="myFunctions.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="home.html">الرئيسية</a></li>
+                <li><a href="AboutUs.html">من نحن</a></li>
+                <li><a href="Meals.html">الوجبات</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>قائمة الوجبات</h1>
+        
+        <table id="mealsTable" border="1">
+            <thead>
+                <tr><th>التاريخ</th><th>إظهار التفاصيل</th><th>السعر (ل.س)</th><th>الوجبة</th><th>الرمز</th><th>اختيار</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>2025-04-20</td><td><button class="details-btn" data-id="1">☑️ إظهار التفاصيل</button></td><td>110000</td><td>وجبة سمك بوري مشوي لشخصين</td><td>SF-001</td><td><input type="checkbox" class="meal-select" data-code="SF-001" data-price="110000"></td></tr>
+                <tr class="details-row" id="details-1" style="display:none;"><td colspan="6"><div class="meal-details"><h4>المطبخ: المصري</h4><p>تصنيف الطعام: مأكولات بحرية</p><p><strong>المكونات:</strong></p><ul><li>سمكات بوري أحمر، مغسول ومنظف</li><li>بضعة أوراق من الأوريجان الطازج، مقطعة</li><li>ملعقة صغيرة من ملح الطعام</li><li>ملعقة صغيرة من الفلفل الأسود المطحون</li></ul><p><strong>الصلصة:</strong></p><ul><li>ملعقة كبيرة من زيت الزيتون</li><li>فص ثوم مقشرة ومقطعة بشكل ناعم</li><li>حبة فلفل أحمر طازج، منزوعة البذور ومقطعة إلى شرائح رفيعة</li><li>بضعة أغصان من إكليل الجبل الطازجة</li><li>حبات طماطم طبية، مفروسة</li><li>نصف ليمونة معصورة</li></ul></div></td></tr>
+
+                <tr><td>2025-04-20</td><td><button class="details-btn" data-id="2">☑️ إظهار التفاصيل</button></td><td>95000</td><td>وجبة كبسة دجاج على الفحم</td><td>SF-002</td><td><input type="checkbox" class="meal-select" data-code="SF-002" data-price="95000"></td></tr>
+                <tr class="details-row" id="details-2" style="display:none;"><td colspan="6"><div class="meal-details"><h4>المطبخ: السعودي</h4><p>تصنيف الطعام: أرز ودجاج</p><p><strong>المكونات:</strong> دجاج، أرز بسمتي، لوز، زبيب، بهارات كبسة</p></div></td></tr>
+
+                <tr><td>2025-04-20</td><td><button class="details-btn" data-id="3">☑️ إظهار التفاصيل</button></td><td>75000</td><td>وجبة شاورما دجاج مع صلصة خاصة</td><td>SF-003</td><td><input type="checkbox" class="meal-select" data-code="SF-003" data-price="75000"></td></tr>
+                <tr class="details-row" id="details-3" style="display:none;"><td colspan="6"><div class="meal-details"><h4>المطبخ: السوري</h4><p>تصنيف الطعام: شاورما</p><p><strong>المكونات:</strong> دجاج متبل، خبز عربي، ثومية، مخلل، بطاطا مقلية</p></div></td></tr>
+
+                <tr><td>2025-04-20</td><td><button class="details-btn" data-id="4">☑️ إظهار التفاصيل</button></td><td>130000</td><td>وجبة مشاوي بحرية مشكلة</td><td>SF-004</td><td><input type="checkbox" class="meal-select" data-code="SF-004" data-price="130000"></td></tr>
+                <tr class="details-row" id="details-4" style="display:none;"><td colspan="6"><div class="meal-details"><h4>المطبخ: المتوسطي</h4><p>تصنيف الطعام: مأكولات بحرية</p><p><strong>المكونات:</strong> جمبري، كالماري، سمك فيليه، صوص الليمون والثوم</p></div></td></tr>
+
+                <tr><td>2025-04-20</td><td><button class="details-btn" data-id="5">☑️ إظهار التفاصيل</button></td><td>55000</td><td>وجبة فاهيتا دجاج</td><td>SF-005</td><td><input type="checkbox" class="meal-select" data-code="SF-005" data-price="55000"></td></tr>
+                <tr class="details-row" id="details-5" style="display:none;"><td colspan="6"><div class="meal-details"><h4>المطبخ: المكسيكي</h4><p>تصنيف الطعام: فاهيتا</p><p><strong>المكونات:</strong> دجاج، فليفلة، بصل، توابل مكسيكية، خبز التورتيلا</p></div></td></tr>
+            </tbody>
+        </table>
+
+        <button id="proceedBtn" class="proceed-btn">متابعة</button>
+
+        <div id="orderForm" style="display:none;">
+            <h2>نموذج الطلب</h2>
+            <form id="customerForm">
+                <label>الاسم الكامل (بالإنجليزية فقط):</label>
+                <input type="text" id="fullName" pattern="[A-Za-z]+ [A-Za-z]+" placeholder="John Smith"><br>
+
+                <label>رقم الحساب المصرفي (6 خانات):</label>
+                <input type="text" id="bankAccount" maxlength="6" placeholder="055555"><br>
+
+                <label>تاريخ الطلب (dd-mm-yyyy):</label>
+                <input type="text" id="orderDate" placeholder="20-04-2025"><br>
+
+                <label>رقم الموبايل (MTN أو Syriatel):</label>
+                <input type="text" id="mobile" placeholder="09xxxxxxxx"><br>
+
+                <button type="button" id="submitOrder">إرسال</button>
+            </form>
+        </div>
+
+        <div id="resultMessage"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 مطعم الوجبات - جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>

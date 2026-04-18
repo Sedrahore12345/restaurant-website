@@ -1,0 +1,150 @@
+/* تنسيق عام */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* تنسيق الرأس والتنقل */
+header {
+    background-color: #8B0000;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* المحتوى الرئيسي */
+main {
+    padding: 20px;
+    min-height: 70vh;
+}
+
+h1, h2 {
+    color: #8B0000;
+    margin-bottom: 15px;
+}
+
+/* الجداول */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #8B0000;
+    color: white;
+    font-weight: bold;
+}
+
+/* الأزرار */
+button, .details-btn, .proceed-btn {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+button:hover, .details-btn:hover, .proceed-btn:hover {
+    background-color: #b22222;
+}
+
+/* حقول الإدخال */
+input[type="text"], input[type="email"], input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Tahoma', Arial, sans-serif;
+    font-size: 14px;
+    background-color: #fff;
+    transition: all 0.3s;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus {
+    border-color: #8B0000;
+    outline: none;
+    box-shadow: 0 0 5px rgba(139,0,0,0.3);
+}
+
+/* نموذج الطلب */
+#orderForm {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+/* تفاصيل الوجبة */
+.meal-details {
+    text-align: right;
+    padding: 15px;
+    background-color: #fef5e8;
+    border-radius: 8px;
+}
+
+.meal-details h4 {
+    color: #8B0000;
+}
+
+.meal-details ul {
+    margin-right: 20px;
+}
+
+/* تذييل الصفحة */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 14px;
+}
